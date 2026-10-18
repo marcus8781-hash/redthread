@@ -1,0 +1,11 @@
+{
+  "name": "RedThread — blood, closer to home",
+  "short_name": "RedThread",
+  "description": "Find nearby blood donors and post a blood request.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#7b1830",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
