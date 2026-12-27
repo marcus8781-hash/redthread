@@ -27,6 +27,7 @@ Keep email confirmation enabled for the blood-request account flow. Donor signup
 - Donor registrations and blood requests are saved to Supabase.
 - Donors remain pending and hidden until a trusted operator verifies them; the website cannot set verified status.
 - Donor phone numbers and requester's name, phone, and hospital are stored in owner-only tables. Public requests show only blood type, units, city, area, and urgency.
+- Donors provide a six-digit PIN code. People can search the verified donor directory by city, neighbourhood, or exact PIN code. The PIN code is shown as an approximate postal area, never as an exact location.
 - Google Maps opens key-free searches for nearby blood services and donor/request areas. Showing RedThread donor pins inside an embedded Google map requires a Google Maps API key.
 - Donor registration and blood requests each have their own page: `register.html` and `request.html`.
 - Donor registration verifies phone control through Supabase SMS OTP. This is phone verification only and does not establish Aadhaar identity.
@@ -41,7 +42,7 @@ The browser uses Supabase Auth and PostgREST through `@supabase/supabase-js`:
 
 - Project base URL: `https://uzpqieajglzbragcbhhy.supabase.co`
 - Auth: Supabase email/password sign-up and sign-in, with email confirmation enabled.
-- Public reads: `redthread_donors` (verified and available fields only) and `redthread_requests` (public request summary only).
+- Public reads: `redthread_donors` (verified and available fields, including broad area and PIN code only) and `redthread_requests` (public request summary only).
 - Authenticated writes: donor profile + `redthread_donor_private`, and request + `redthread_request_private`.
 - The browser publishable key is safe to expose only because Row Level Security is enabled. Never expose a service-role key. Schema and policies are in `supabase-schema.sql`.
 

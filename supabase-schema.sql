@@ -3,6 +3,7 @@ create table public.redthread_donors (
   display_name text not null check (char_length(display_name) between 1 and 80),
   blood_type text not null check (blood_type in ('A+','A-','B+','B-','AB+','AB-','O+','O-')),
   city text not null check (char_length(city) between 1 and 100),
+  pincode text check (pincode is null or pincode ~ '^[0-9]{6}$'),
   area text not null check (char_length(area) between 1 and 140),
   is_available boolean not null default true,
   verification_status text not null default 'pending' check (verification_status in ('pending','verified','rejected')),
@@ -40,9 +41,9 @@ alter table public.redthread_requests enable row level security;
 alter table public.redthread_request_private enable row level security;
 
 revoke all on public.redthread_donors, public.redthread_donor_private, public.redthread_requests, public.redthread_request_private from anon, authenticated;
-grant select (user_id, display_name, blood_type, city, area, is_available, verification_status, created_at) on public.redthread_donors to anon, authenticated;
-grant insert (user_id, display_name, blood_type, city, area, is_available, consent_at) on public.redthread_donors to authenticated;
-grant update (user_id, display_name, blood_type, city, area, is_available, consent_at, updated_at) on public.redthread_donors to authenticated;
+grant select (user_id, display_name, blood_type, city, area, pincode, is_available, verification_status, created_at) on public.redthread_donors to anon, authenticated;
+grant insert (user_id, display_name, blood_type, city, area, pincode, is_available, consent_at) on public.redthread_donors to authenticated;
+grant update (user_id, display_name, blood_type, city, area, pincode, is_available, consent_at, updated_at) on public.redthread_donors to authenticated;
 grant select, insert, update, delete on public.redthread_donor_private to authenticated;
 grant select (id, blood_type, units, city, area, urgency, status, created_at) on public.redthread_requests to anon, authenticated;
 grant insert (user_id, blood_type, units, city, area, urgency) on public.redthread_requests to authenticated;
@@ -60,3 +61,4 @@ create policy "request private data owner access" on public.redthread_request_pr
 
 create index redthread_donors_search_idx on public.redthread_donors (blood_type, city, is_available) where verification_status = 'verified';
 create index redthread_requests_search_idx on public.redthread_requests (blood_type, city, created_at desc) where status = 'open';
+
