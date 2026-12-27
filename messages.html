@@ -38,5 +38,5 @@ $('sendCode').onclick=sendCode;$('verifyCode').onclick=async()=>{if(!sentPhone||
 (async()=>{const {data}=await db.auth.getUser();if(data.user)await afterLogin(data.user.id)})();
 setInterval(()=>{if(userId&&!appPanel.hidden&&document.visibilityState==='visible'){const peer=activePeer;loadInbox().then(()=>{if(peer)openPeer(peer)})}},30000);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script></body></html>
+</script><script src="copyright.js"></script></body></html>
 
