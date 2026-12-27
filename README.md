@@ -31,6 +31,11 @@ Keep email confirmation enabled for the blood-request account flow. Donor signup
 - Google Maps opens key-free searches for nearby blood services and donor/request areas. Showing RedThread donor pins inside an embedded Google map requires a Google Maps API key.
 - Donor registration and blood requests each have their own page: `register.html` and `request.html`.
 - Donor registration verifies phone control through Supabase SMS OTP. This is phone verification only and does not establish Aadhaar identity.
+- Terms and Privacy are published at terms.html. Donor and request registration require separate unchecked Terms and Privacy choices; the accepted policy version and timestamp are stored with each donor profile or request. Donor public-listing consent remains separate.
+
+## Terms, privacy, and Indian legal review
+
+The Terms & Privacy page describes the public/private fields, purposes, service providers, location behavior, user controls, and the service's limits. Its contact is marcus8781@gmail.com; the displayed operator is RedThread because a registered legal entity name and address have not been supplied. Before broader launch, the operator should confirm those details, a monitored grievance workflow and response timelines, and have Indian counsel review the page against the service's actual operating model and applicable laws. It is a practical service notice, not a legal-compliance certification. See the official [DPDP Act, 2023](https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf), [DPDP Rules, 2025](https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa?pageTitle=Digital-Personal-Data-Protection-Rules-2025%3B), and [Consumer Protection (E-Commerce) Rules, 2020](https://consumeraffairs.nic.in/sites/default/files/E%20commerce%20rules_0.pdf). Whether e-commerce rules apply depends on the service model.
 
 ## GPS, maps, and API details
 

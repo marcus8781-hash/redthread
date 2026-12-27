@@ -8,6 +8,8 @@ create table public.redthread_donors (
   is_available boolean not null default true,
   verification_status text not null default 'pending' check (verification_status in ('pending','verified','rejected')),
   consent_at timestamptz not null default now(),
+  terms_version text,
+  accepted_terms_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -24,6 +26,8 @@ create table public.redthread_requests (
   city text not null check (char_length(city) between 1 and 100),
   area text not null check (char_length(area) between 1 and 140),
   urgency text not null check (urgency in ('urgent','today','within_48_hours')),
+  terms_version text,
+  accepted_terms_at timestamptz,
   status text not null default 'open' check (status in ('open','fulfilled','cancelled')),
   created_at timestamptz not null default now()
 );
@@ -42,11 +46,11 @@ alter table public.redthread_request_private enable row level security;
 
 revoke all on public.redthread_donors, public.redthread_donor_private, public.redthread_requests, public.redthread_request_private from anon, authenticated;
 grant select (user_id, display_name, blood_type, city, area, pincode, is_available, verification_status, created_at) on public.redthread_donors to anon, authenticated;
-grant insert (user_id, display_name, blood_type, city, area, pincode, is_available, consent_at) on public.redthread_donors to authenticated;
-grant update (user_id, display_name, blood_type, city, area, pincode, is_available, consent_at, updated_at) on public.redthread_donors to authenticated;
+grant insert (user_id, display_name, blood_type, city, area, pincode, is_available, consent_at, terms_version, accepted_terms_at) on public.redthread_donors to authenticated;
+grant update (user_id, display_name, blood_type, city, area, pincode, is_available, consent_at, terms_version, accepted_terms_at, updated_at) on public.redthread_donors to authenticated;
 grant select, insert, update, delete on public.redthread_donor_private to authenticated;
 grant select (id, blood_type, units, city, area, urgency, status, created_at) on public.redthread_requests to anon, authenticated;
-grant insert (user_id, blood_type, units, city, area, urgency) on public.redthread_requests to authenticated;
+grant insert (user_id, blood_type, units, city, area, urgency, terms_version, accepted_terms_at) on public.redthread_requests to authenticated;
 grant update (status) on public.redthread_requests to authenticated;
 grant select, insert, update, delete on public.redthread_request_private to authenticated;
 
