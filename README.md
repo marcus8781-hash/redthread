@@ -14,9 +14,11 @@ RedThread is a progressive web app. Open the live website in your phone's browse
 
 The frontend is connected to RedThread's dedicated Supabase project in the ap-south-1 region. The app uses the browser-safe publishable key and row-level security. Never put a service-role key in this static website.
 
-Before registration works on the live site, add this URL in Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
+Before email confirmation can return users to the forms, set the Site URL to the home page and add these URLs in Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
 
-https://marcus8781-hash.github.io/redthread/
+- https://marcus8781-hash.github.io/redthread/
+- https://marcus8781-hash.github.io/redthread/register.html
+- https://marcus8781-hash.github.io/redthread/request.html
 
 Keep email confirmation enabled. Once a user confirms their email, they can return to the site and sign in to complete donor registration or post a request.
 
@@ -26,6 +28,7 @@ Keep email confirmation enabled. Once a user confirms their email, they can retu
 - Donors remain pending and hidden until a trusted operator verifies them; the website cannot set verified status.
 - Donor phone numbers and requester's name, phone, and hospital are stored in owner-only tables. Public requests show only blood type, units, city, area, and urgency.
 - Google Maps opens key-free searches for nearby blood services and donor/request areas. Showing RedThread donor pins inside an embedded Google map requires a Google Maps API key.
+- Donor registration and blood requests each have their own page: `register.html` and `request.html`.
 
 ## Aadhaar KYC is not enabled
 
@@ -41,7 +44,7 @@ Official references:
 
 ## Source files
 
-- index.html — responsive website and PWA frontend
+- index.html, register.html, request.html, styles.css — responsive website, dedicated forms, and shared styling
 - supabase-schema.sql — RedThread tables, grants, and row-level access policies
 - manifest.webmanifest, sw.js, icon.svg, icon-192.png, icon-512.png — PWA assets
 - redthread-source.zip — complete source bundle
