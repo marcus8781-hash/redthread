@@ -14,13 +14,13 @@ RedThread is a progressive web app. Open the live website in your phone's browse
 
 The frontend is connected to RedThread's dedicated Supabase project in the ap-south-1 region. The app uses the browser-safe publishable key and row-level security. Never put a service-role key in this static website.
 
-Before email confirmation can return users to the forms, set the Site URL to the home page and add these URLs in Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
+For blood-request email/password signup, set the Site URL to the home page and add these URLs in Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
 
 - https://marcus8781-hash.github.io/redthread/
 - https://marcus8781-hash.github.io/redthread/register.html
 - https://marcus8781-hash.github.io/redthread/request.html
 
-Keep email confirmation enabled. Once a user confirms their email, they can return to the site and sign in to complete donor registration or post a request.
+Keep email confirmation enabled for the blood-request account flow. Donor signup now uses Supabase phone OTP instead. Phone OTP will only send after the project owner enables Phone Auth and configures a supported SMS provider (MessageBird, Twilio, Vonage, or Textlocal) in Authentication → Providers. For India, finish applicable TRAI sender/header/template registration with the provider, set delivery and message templates, configure CAPTCHA and OTP rate limits, and run a real test to an owned phone number. Provider credentials must be entered in Supabase settings, not GitHub or this website.
 
 ## Connected features
 
@@ -29,6 +29,7 @@ Keep email confirmation enabled. Once a user confirms their email, they can retu
 - Donor phone numbers and requester's name, phone, and hospital are stored in owner-only tables. Public requests show only blood type, units, city, area, and urgency.
 - Google Maps opens key-free searches for nearby blood services and donor/request areas. Showing RedThread donor pins inside an embedded Google map requires a Google Maps API key.
 - Donor registration and blood requests each have their own page: `register.html` and `request.html`.
+- Donor registration verifies phone control through Supabase SMS OTP. This is phone verification only and does not establish Aadhaar identity.
 
 ## GPS, maps, and API details
 
@@ -46,16 +47,21 @@ The browser uses Supabase Auth and PostgREST through `@supabase/supabase-js`:
 
 ## Aadhaar KYC is not enabled
 
-The app intentionally does not collect Aadhaar QR/XML files or claim Aadhaar verification. UIDAI offline verification is not a generic browser API key integration. Before accepting Secure QR or Paperless Offline e-KYC XML, RedThread's responsible organization must establish the applicable Offline Verification Seeking Entity (OVSE) status and follow UIDAI's current conditions. A production integration needs a secure server-side verification workflow that validates UIDAI's digital signature against the appropriate UIDAI certificates, records consent and a minimal verification result, restricts operator access, and deletes source documents/share codes promptly under an approved retention policy. Do not upload Aadhaar artifacts, share codes, or identity data to GitHub or store them in public tables. Until that work and the required organizational checks are complete, do not mark donors verified.
+The app intentionally does not collect Aadhaar QR/XML files or claim Aadhaar verification. Phone SMS OTP is separate from Aadhaar OTP and Aadhaar identity verification. UIDAI's current handbook distinguishes verification routes: registration is not mandatory for the limited display/authenticity check of a Secure QR/e-Aadhaar document, while Paperless Offline e-KYC XML and Aadhaar-app Verifiable Credential verification require the entity to register as an OVSE under Regulation 13A. In either case, use only a lawful, disclosed purpose, obtain and record informed consent, provide viable alternatives, and follow current UIDAI and privacy/security requirements. RedThread has no Aadhaar verifier or approved OVSE integration today, so do not upload Aadhaar artifacts, share codes, or identity data to this site or GitHub, and do not mark donors Aadhaar-verified.
+
+For an OVSE path, UIDAI's handbook lists an entity PAN; incorporation/registration proof and number; company profile; a compliance and lawful-purpose self-declaration; registered domain and callback/redirect URL; Class 3 public certificate (two-year validity); and an OVSE SVG logo under 10 KB. UIDAI reviews the application and provides the selected integration path/specifications. Its handbook describes interim submission by email to `ovse.registration@uidai.net.in` while the portal is being made available; confirm the current process with UIDAI before applying. Plan the server-side signature validation, consent logs, operator controls, deletion/withdrawal handling, audit and incident processes before handling any Aadhaar artifact. Never place UIDAI private credentials or Aadhaar files in client code.
 
 Official references:
 
 - [UIDAI OVSE registration and technical requirements](https://uidai.gov.in/pa/ovse)
+- [UIDAI Aadhaar offline verification handbook](https://www.uidai.gov.in/images/OVSE_Playbook.pdf)
 - [UIDAI OVSE FAQs](https://www.uidai.gov.in/hi/ovse-faq)
 - [Aadhaar offline verification regulations](https://www.uidai.gov.in/images/The_Aadhaar_Authentication_and_Offline_Verifications_Regulations_2021-_Clean_copy-30122025.pdf)
 - [UIDAI offline XML and secure QR certificates](https://uidai.gov.in/en/data-and-download.html)
 - [Google Maps URLs (no API key)](https://developers.google.com/maps/documentation/urls/get-started)
 - [Browser Geolocation API requirements](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API)
+- [Supabase phone OTP setup](https://supabase.com/docs/guides/auth/phone-login)
+- [TRAI advice to SMS senders](https://www.trai.gov.in/advice-to-senders/)
 
 ## Source files
 
