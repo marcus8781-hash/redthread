@@ -6,6 +6,10 @@ A maroon-red and white blood donor and blood request website with an installable
 
 https://marcus8781-hash.github.io/redthread/
 
+## Install on a phone
+
+RedThread is a progressive web app. Open the live website in your phone's browser and use the site's **Install app** button for instructions. On Android, Chrome can install it from its menu. On iPhone or iPad, open it in Safari and choose Share → Add to Home Screen. No APK or app-store download is required.
+
 ## Supabase setup
 
 The frontend is connected to RedThread's dedicated Supabase project in the ap-south-1 region. The app uses the browser-safe publishable key and row-level security. Never put a service-role key in this static website.
@@ -39,5 +43,6 @@ Official references:
 
 - index.html — responsive website and PWA frontend
 - supabase-schema.sql — RedThread tables, grants, and row-level access policies
-- manifest.webmanifest, sw.js, icon.svg — PWA assets
+- manifest.webmanifest, sw.js, icon.svg, icon-192.png, icon-512.png — PWA assets
 - redthread-source.zip — complete source bundle
+
