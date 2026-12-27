@@ -1,24 +1,33 @@
-# RedThread: website and installable web app
+# RedThread
 
-The website and installable PWA use the same frontend source. Run the `outputs` folder from an HTTPS web host (or a local development server) to enable location permissions and PWA installation.
+A maroon-red and white blood donor and blood request website with an installable web app (PWA). The website and PWA share the same source.
 
-## Google Maps
+## Live website
 
-The app now uses Google's official cross-platform Maps search URLs. They need no Maps API key and open the location/search in Google Maps. The app does not yet show RedThread donor pins inside Google Maps: that requires real, shared donor records and location coordinates from a backend.
+https://marcus8781-hash.github.io/redthread/
 
-## Aadhaar offline verification status
+## Supabase setup
 
-The interface does **not** collect Aadhaar files or claim that a donor is verified. UIDAI's current OVSE framework requires an organization to apply for registration and be approved before it conducts Aadhaar offline verification. The registered OVSE must verify the secure QR/XML digital signature and obtain explicit, informed consent. UIDAI also says an OVSE cannot perform offline verification on behalf of another entity.
+The frontend is connected to RedThread's dedicated Supabase project in the ap-south-1 region. The app uses the browser-safe publishable key and row-level security. Never put a service-role key in this static website.
 
-Before enabling Aadhaar QR/XML upload or marking a donor verified:
+Before registration works on the live site, add this URL in Supabase Dashboard → Authentication → URL Configuration → Redirect URLs:
 
-1. Apply for and receive OVSE registration for the organization that will operate RedThread.
-2. Set up its approved domain, callback URL, and public certificate as required by UIDAI.
-3. Implement secure QR/XML signature verification on a server using UIDAI's current published certificates and applicable technical specifications. Do not trust a client-side “verified” flag.
-4. Present a clear consent notice stating the information requested, purpose, use, retention, and alternatives. Store only the minimum data required, with access controls and deletion procedures.
-5. Connect donor signup to a shared backend so only successful verified records are listed and searchable.
+https://marcus8781-hash.github.io/redthread/
 
-Official information:
+Keep email confirmation enabled. Once a user confirms their email, they can return to the site and sign in to complete donor registration or post a request.
+
+## Connected features
+
+- Donor registrations and blood requests are saved to Supabase.
+- Donors remain pending and hidden until a trusted operator verifies them; the website cannot set verified status.
+- Donor phone numbers and requester's name, phone, and hospital are stored in owner-only tables. Public requests show only blood type, units, city, area, and urgency.
+- Google Maps opens key-free searches for nearby blood services and donor/request areas. Showing RedThread donor pins inside an embedded Google map requires a Google Maps API key.
+
+## Aadhaar KYC is not enabled
+
+The app intentionally does not collect Aadhaar QR/XML files or claim Aadhaar verification. UIDAI Offline Verification Seeking Entity (OVSE) registration and approval are required before the operator performs Aadhaar offline verification. After approval, add server-side signature verification, explicit consent, retention, and access-control procedures. Until then, do not mark donors verified.
+
+Official references:
 
 - [UIDAI OVSE registration and technical requirements](https://uidai.gov.in/pa/ovse)
 - [UIDAI OVSE FAQs](https://www.uidai.gov.in/hi/ovse-faq)
@@ -26,4 +35,9 @@ Official information:
 - [UIDAI offline XML and secure QR certificates](https://uidai.gov.in/en/data-and-download.html)
 - [Google Maps URLs (no API key)](https://developers.google.com/maps/documentation/urls/get-started)
 
-This source package is a frontend prototype. Registrations and blood requests are not sent to a server or shared with other users.
+## Source files
+
+- index.html — responsive website and PWA frontend
+- supabase-schema.sql — RedThread tables, grants, and row-level access policies
+- manifest.webmanifest, sw.js, icon.svg — PWA assets
+- redthread-source.zip — complete source bundle
