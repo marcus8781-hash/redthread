@@ -78,3 +78,8 @@ Official references:
 - manifest.webmanifest, sw.js, icon.svg, icon-192.png, icon-512.png — PWA assets
 - redthread-source.zip — complete source bundle
 
+
+
+## Copyright
+
+The site and PWA display a copyright notice and link to the copyright and permitted-use section of Terms & Privacy. The notice is limited to original materials and rights held by the operator; third-party materials remain under their own licences, and user submissions remain subject to their stated terms. Copyright registration in India is not required for copyright to arise, but registration may provide evidentiary value. Confirm ownership of contributed code, artwork, and other assets before any commercial reuse or filing.
