@@ -1,0 +1,1 @@
+(() => { const f=document.createElement('footer'); f.className='site-copyright'; f.innerHTML='<span>Copyright © 2026 RedThreadCircle. Original materials are claimed by the operator only to the extent it holds those rights.</span><span><a href="terms.html#copyright">Copyright &amp; use</a> · <a href="terms.html">Terms &amp; Privacy</a></span>'; document.body.append(f); })();
