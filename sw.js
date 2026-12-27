@@ -1,5 +1,5 @@
-const CACHE='redthread-shell-v14';
-const CORE=['./','./index.html','./register.html','./request.html','./integrations.html','./terms.html','./styles.css?v=nav2','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const CACHE='redthread-shell-v15';
+const CORE=['./','./index.html','./register.html','./request.html','./integrations.html','./terms.html','./styles.css?v=nav3','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
