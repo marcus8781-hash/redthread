@@ -30,7 +30,9 @@ Keep email confirmation enabled for the blood-request account flow. Donor signup
 - Donors provide a six-digit PIN code. People can search the verified donor directory by city, neighbourhood, or exact PIN code. The PIN code is shown as an approximate postal area, never as an exact location.
 - Google Maps opens key-free searches for nearby blood services and donor/request areas. Showing RedThread donor pins inside an embedded Google map requires a Google Maps API key.
 - Donor registration and blood requests each have their own page: `register.html` and `request.html`.
+- Private donor conversations and the inbox are in `messages.html`; only verified, available donors can start a conversation.
 - Donor registration verifies phone control through Supabase SMS OTP. This is phone verification only and does not establish Aadhaar identity.
+- Verified, available donors can send private in-app messages. Message content is readable only by the two participants; phone numbers are not disclosed. The app does not send message notifications yet, so donors must check their inbox.
 - Terms and Privacy are published at terms.html. Donor and request registration require separate unchecked Terms and Privacy choices; the accepted policy version and timestamp are stored with each donor profile or request. Donor public-listing consent remains separate.
 
 ## Terms, privacy, and Indian legal review
@@ -48,7 +50,7 @@ The browser uses Supabase Auth and PostgREST through `@supabase/supabase-js`:
 - Project base URL: `https://uzpqieajglzbragcbhhy.supabase.co`
 - Auth: Supabase email/password sign-up and sign-in, with email confirmation enabled.
 - Public reads: `redthread_donors` (verified and available fields, including broad area and PIN code only) and `redthread_requests` (public request summary only).
-- Authenticated writes: donor profile + `redthread_donor_private`, and request + `redthread_request_private`.
+- Authenticated writes: donor profile + `redthread_donor_private`, request + `redthread_request_private`, and private donor-to-donor messages in `redthread_messages` (participants only).
 - The browser publishable key is safe to expose only because Row Level Security is enabled. Never expose a service-role key. Schema and policies are in `supabase-schema.sql`.
 
 ## Aadhaar KYC is not enabled
@@ -71,7 +73,7 @@ Official references:
 
 ## Source files
 
-- index.html, register.html, request.html, styles.css — responsive website, dedicated forms, and shared styling
+- index.html, register.html, request.html, messages.html, styles.css — responsive website, donor messaging, dedicated forms, and shared styling
 - supabase-schema.sql — RedThread tables, grants, and row-level access policies
 - manifest.webmanifest, sw.js, icon.svg, icon-192.png, icon-512.png — PWA assets
 - redthread-source.zip — complete source bundle
