@@ -1,6 +1,6 @@
 {
-  "name": "RedThread — blood, closer to home",
-  "short_name": "RedThread",
+  "name": "RedThreadCircle — blood, closer to home",
+  "short_name": "RedThreadCircle",
   "description": "Find nearby blood donors and post a blood request.",
   "start_url": "./index.html",
   "scope": "./",
