@@ -30,9 +30,23 @@ Keep email confirmation enabled. Once a user confirms their email, they can retu
 - Google Maps opens key-free searches for nearby blood services and donor/request areas. Showing RedThread donor pins inside an embedded Google map requires a Google Maps API key.
 - Donor registration and blood requests each have their own page: `register.html` and `request.html`.
 
+## GPS, maps, and API details
+
+See the public [GPS and verification guide](integrations.html) for the in-app explanation. RedThread uses the browser Geolocation API only after a user taps **Use my location**. The current site uses the coordinates in a Google Maps search link; it does not save a GPS trail or donor coordinates. The coordinates are included in the outbound Google Maps link when the user opens it. GPS access requires HTTPS and browser permission. If permission is denied, people can search by city or area instead.
+
+The current Maps integration uses Google Maps URLs (`https://www.google.com/maps/search/?api=1&query=...`). That URL method needs no Google API key. An embedded interactive Google map, Places lookup, or Geocoding API would need a Google Cloud project, enabled API, restricted browser key, and billing configuration. Do not put server credentials in this static website.
+
+The browser uses Supabase Auth and PostgREST through `@supabase/supabase-js`:
+
+- Project base URL: `https://uzpqieajglzbragcbhhy.supabase.co`
+- Auth: Supabase email/password sign-up and sign-in, with email confirmation enabled.
+- Public reads: `redthread_donors` (verified and available fields only) and `redthread_requests` (public request summary only).
+- Authenticated writes: donor profile + `redthread_donor_private`, and request + `redthread_request_private`.
+- The browser publishable key is safe to expose only because Row Level Security is enabled. Never expose a service-role key. Schema and policies are in `supabase-schema.sql`.
+
 ## Aadhaar KYC is not enabled
 
-The app intentionally does not collect Aadhaar QR/XML files or claim Aadhaar verification. UIDAI Offline Verification Seeking Entity (OVSE) registration and approval are required before the operator performs Aadhaar offline verification. After approval, add server-side signature verification, explicit consent, retention, and access-control procedures. Until then, do not mark donors verified.
+The app intentionally does not collect Aadhaar QR/XML files or claim Aadhaar verification. UIDAI offline verification is not a generic browser API key integration. Before accepting Secure QR or Paperless Offline e-KYC XML, RedThread's responsible organization must establish the applicable Offline Verification Seeking Entity (OVSE) status and follow UIDAI's current conditions. A production integration needs a secure server-side verification workflow that validates UIDAI's digital signature against the appropriate UIDAI certificates, records consent and a minimal verification result, restricts operator access, and deletes source documents/share codes promptly under an approved retention policy. Do not upload Aadhaar artifacts, share codes, or identity data to GitHub or store them in public tables. Until that work and the required organizational checks are complete, do not mark donors verified.
 
 Official references:
 
@@ -41,6 +55,7 @@ Official references:
 - [Aadhaar offline verification regulations](https://www.uidai.gov.in/images/The_Aadhaar_Authentication_and_Offline_Verifications_Regulations_2021-_Clean_copy-30122025.pdf)
 - [UIDAI offline XML and secure QR certificates](https://uidai.gov.in/en/data-and-download.html)
 - [Google Maps URLs (no API key)](https://developers.google.com/maps/documentation/urls/get-started)
+- [Browser Geolocation API requirements](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API)
 
 ## Source files
 

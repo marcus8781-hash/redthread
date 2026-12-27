@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#B01244">
+<title>GPS and verification · RedThread</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">✚</span>RedThread<em>.</em></a><nav class="page-links"><a href="./">Home</a><a href="register.html">Become a donor</a><a href="request.html">Request blood</a></nav></header>
+  <main class="form-page">
+    <a class="back-link" href="./">← Back to RedThread</a>
+    <section class="panel form-card">
+      <div class="eyebrow">Location and trust</div><h1>GPS, Maps &amp; verification</h1>
+      <p class="intro">Here is what RedThread connects to today, what data moves, and what needs to be set up before Aadhaar verification can be offered.</p>
+      <h2>Location check</h2>
+      <p>When you tap <b>Use my location</b>, your browser asks permission and returns an approximate device location to this page. RedThread uses it to build a Google Maps search for nearby blood services. It does not save your GPS location or show exact donor pins. If you open the Maps link, the search coordinates are sent to Google Maps.</p>
+      <ul><li>GPS comes from the browser Geolocation API: <code>navigator.geolocation.getCurrentPosition()</code>.</li><li>Location access needs an HTTPS website and your permission. You can deny it and search by city or neighbourhood instead.</li><li>RedThread currently uses key-free Google Maps URLs: <code>https://www.google.com/maps/search/?api=1&amp;query=...</code>.</li><li>Embedded maps, Places search, or address-to-coordinate lookup require a Google Cloud project, an enabled Google Maps API, a restricted browser key, and billing settings.</li></ul>
+      <h2>Account and app API</h2>
+      <p>Accounts and app records use Supabase Auth and its REST data API. A publishable browser key is used with Row Level Security. The website never needs a service-role key.</p>
+      <ul><li>Account: email confirmation, sign-up, and sign-in.</li><li>Donor profile: blood type, display name, broad area, availability, and pending verification state.</li><li>Private donor details: phone number is stored separately and not displayed in the public directory.</li><li>Blood request: a public summary is separate from private requester name, phone, and hospital details.</li></ul>
+      <p>Database tables and access rules are documented in <a href="https://github.com/marcus8781-hash/redthread/blob/main/supabase-schema.sql">supabase-schema.sql</a> in the source repository.</p>
+      <h2>Aadhaar verification status</h2>
+      <p class="form-note">Aadhaar KYC is currently disabled. Do not send Aadhaar QR codes, XML files, share codes, or Aadhaar numbers through this site.</p>
+      <p>To enable offline verification, the organization operating RedThread needs to meet UIDAI's current requirements for an Offline Verification Seeking Entity (OVSE). An implementation must validate the UIDAI digital signature on a Secure QR or offline e-KYC artifact on a trusted server, obtain informed consent, limit operator access, store only the minimum result, and follow a reviewed deletion and retention policy. Aadhaar material must never be placed in this public website or its GitHub source.</p>
+      <p>UIDAI offline verification is not a public API key that can simply be added to a web page. The live site therefore keeps donor accounts pending and hides them until an authorized operator verifies them. No KYC status is claimed by the app.</p>
+      <div class="form-actions"><a class="btn btn-primary" href="register.html">Register as a donor</a><a class="btn btn-plain" href="request.html">Post a blood request</a></div>
+      <p class="form-note">Official references: <a href="https://uidai.gov.in/pa/ovse" target="_blank" rel="noopener noreferrer">UIDAI OVSE information</a> · <a href="https://developers.google.com/maps/documentation/urls/get-started" target="_blank" rel="noopener noreferrer">Google Maps URLs</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API" target="_blank" rel="noopener noreferrer">Browser location permission</a></p>
+    </section>
+  </main>
+</div>
+<script>if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body>
+</html>
+
